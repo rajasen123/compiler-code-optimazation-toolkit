@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local Python-powered Three Address Code optimizer">
+  <title>TAC Optimizer | Online Compiler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TAC Optimizer home">
+      <span class="brand-icon">TAC</span>
+      <span class="brand-name">TAC Optimizer</span>
+      <span class="divider"></span>
+      <span class="product-name">Three Address Code Workbench</span>
+    </a>
+    <div class="top-status"><i></i><span>Python engine connected locally</span></div>
+  </header>
+
+  <nav class="toolbar" aria-label="Editor actions">
+    <button class="tool-btn execute" id="executeBtn"><span class="tool-symbol">▶</span> Execute</button>
+    <span class="tool-separator"></span>
+    <button class="tool-btn" id="beautifyBtn"><span class="tool-symbol">✦</span> Beautify</button>
+    <button class="tool-btn" id="shareBtn"><span class="tool-symbol">↗</span> Share</button>
+    <button class="tool-btn" id="sourceBtn"><span class="tool-symbol">▤</span> Source Code</button>
+    <button class="tool-btn" id="helpBtn"><span class="tool-symbol">ⓘ</span> Help</button>
+    <div class="toolbar-spacer"></div>
+    <button class="tool-btn settings-toggle" id="settingsBtn">⚙ Optimization passes <span id="passCount">7 selected</span></button>
+  </nav>
+
+  <main class="workspace">
+    <section class="editor-pane pane">
+      <div class="pane-heading">
+        <div><span class="pane-title">TAC Editor</span><span class="file-tab">input.tac <b>●</b></span></div>
+        <div class="pane-tools"><span id="inputCount">1 line</span><button id="clearBtn" title="Clear editor">Clear</button><button id="exampleBtn" title="Load example">Example</button></div>
+      </div>
+      <div class="editor-wrap">
+        <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+        <textarea id="inputCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Three Address Code editor" placeholder="# Enter your Three Address Code here&#10;a = 10&#10;b = 20&#10;t1 = a + b&#10;return t1"></textarea>
+      </div>
+      <div class="pane-footer"><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to execute</span><span>UTF-8 · TAC</span></div>
+    </section>
+
+    <div class="splitter" aria-hidden="true"></div>
+
+    <section class="terminal-pane pane">
+      <div class="pane-heading">
+        <div><span class="terminal-icon">▣</span><span class="pane-title">Terminal</span><span class="terminal-subtitle">Python optimizer output</span></div>
+        <div class="pane-tools"><span id="outputCount">0 lines</span><button id="copyBtn" title="Copy terminal output">Copy</button><button id="downloadBtn" title="Download optimized TAC">Save .tac</button></div>
+      </div>
+      <div class="terminal-body" id="terminalBody" aria-live="polite">
+        <div class="terminal-welcome"><span class="prompt">›</span><span>Ready. Enter TAC in the editor and click <b>Execute</b>.</span></div>
+        <div class="terminal-welcome muted"><span class="prompt">›</span><span>Optimized instructions and pass statistics will appear here.</span></div>
+      </div>
+      <div class="pane-footer"><span id="runStatus"><i class="status-dot"></i> Idle</span><span id="runTime">localhost:8000</span></div>
+    </section>
+  </main>
+
+  <section class="passes-panel" id="passesPanel" hidden>
+    <div class="passes-title"><div><b>Optimization passes</b><small>Choose the transformations Python should run.</small></div><button id="closePasses" aria-label="Close optimization settings">✕</button></div>
+    <div class="pass-grid">
+      <label><input type="checkbox" value="fold" checked><span><b>Constant folding</b><small>Evaluate constant expressions</small></span></label>
+      <label><input type="checkbox" value="const" checked><span><b>Constant propagation</b><small>Substitute known constants</small></span></label>
+      <label><input type="checkbox" value="copy" checked><span><b>Copy propagation</b><small>Replace simple variable copies</small></span></label>
+      <label><input type="checkbox" value="cse" checked><span><b>Common subexpression</b><small>Reuse repeated expressions</small></span></label>
+      <label><input type="checkbox" value="algebra" checked><span><b>Algebraic simplification</b><small>Apply identities such as x + 0</small></span></label>
+      <label><input type="checkbox" value="peephole" checked><span><b>Peephole optimization</b><small>Simplify nearby instructions</small></span></label>
+      <label><input type="checkbox" value="dce" checked><span><b>Dead code elimination</b><small>Remove unused assignments</small></span></label>
+    </div>
+  </section>
+
+  <footer class="bottom-bar">
+    <span>Compiler Design · Three Address Code Optimizer</span>
+    <span>Runs on your machine · No code is uploaded to a remote server</span>
+  </footer>
+
+  <dialog id="helpDialog">
+    <div class="dialog-head"><b>Using the TAC Optimizer</b><button id="closeHelp" aria-label="Close">✕</button></div>
+    <div class="dialog-content">
+      <p>Enter one TAC instruction per line, select optimization passes, then press <b>Execute</b>. The browser sends your code to the local Python server.</p>
+      <h3>Supported examples</h3>
+      <pre>a = 10
+b = 20
+t1 = a + b
+t2 = t1 * 2
+return t2</pre>
+      <h3>Control flow</h3>
+      <pre>if x &lt; y goto L1
+goto L2
+L1:
+return x</pre>
+      <p class="dialog-note">This is an educational, straight-line optimizer. Branches, labels and returns act as optimization barriers. It does not build a control-flow graph.</p>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
